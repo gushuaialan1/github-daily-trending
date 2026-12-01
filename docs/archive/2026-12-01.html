@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 热门项目 - 2026年12月01日</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .date {
+            color: #94a3b8;
+            font-size: 1.15em;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            color: #64748b;
+            margin-top: 15px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        .repo {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.3s ease;
+        }
+        .repo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.12);
+        }
+        .repo-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .rank {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 16px;
+            color: #0f172a;
+            flex-shrink: 0;
+        }
+        .repo-title {
+            flex: 1;
+            min-width: 0;
+        }
+        .repo-name {
+            font-size: 1.35em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .repo-name a {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: color 0.2s;
+            word-break: break-all;
+        }
+        .repo-name a:hover {
+            color: #93c5fd;
+            text-decoration: underline;
+        }
+        .repo-owner {
+            color: #64748b;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .repo-owner img {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+        }
+        .repo-desc {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            font-size: 0.9em;
+            font-style: italic;
+            border-left: 2px solid rgba(148, 163, 184, 0.3);
+            padding-left: 12px;
+        }
+        .repo-desc:empty { display: none; }
+        .repo-desc-label {
+            color: #64748b;
+            font-size: 0.75em;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .repo-summary {
+            color: #e2e8f0;
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .repo-highlights-title {
+            color: #fbbf24;
+            font-size: 0.85em;
+            margin: 12px 0 6px 0;
+            font-weight: 600;
+        }
+        .repo-highlight-item {
+            color: #cbd5e1;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin: 4px 0 4px 16px;
+            position: relative;
+        }
+        .repo-highlight-item::before {
+            content: "•";
+            color: #fbbf24;
+            position: absolute;
+            left: -12px;
+        }
+        .repo-scene {
+            color: #34d399;
+            font-size: 0.85em;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: rgba(52, 211, 153, 0.1);
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .repo-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.85em;
+            margin-top: 16px;
+            margin-bottom: 12px;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+        }
+        .stars { color: #fbbf24; }
+        .lang { color: #a78bfa; }
+        .forks { color: #94a3b8; }
+        .license { color: #34d399; }
+        .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .topic {
+            padding: 4px 12px;
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+        .repo-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.8em;
+            color: #64748b;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: #e2e8f0;
+        }
+        .nav a.active {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        .ai-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0f172a;
+            font-size: 0.7em;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .repo { padding: 20px; }
+            .rank { width: 40px; height: 40px; font-size: 1.1em; }
+            .repo-name { font-size: 1.15em; }
+            .repo-meta { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 GitHub 热门项目</h1>
+            <div class="date">2026年12月01日 · 今日新星 Top 10</div>
+            <div class="subtitle">
+                自动追踪 GitHub 上最近一周最受欢迎的开源项目<br>
+                发现前沿技术、创新工具和优秀的代码实践
+            </div>
+        </header>
+        
+        <div class="nav">
+            <a href="index.html" class="active">📊 今日榜单</a>
+            <a href="history.html">📚 历史归档</a>
+            <a href="https://github.com/gushuaialan1/github-daily-trending" target="_blank">⚙️ 仓库设置</a>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">1</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank">trustno1-coder/VIctory-NVIDIA</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/361337194?v=4' alt=''>
+                        trustno1-coder · 创建于 2026年11月25日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats panel, open water without dark blocks. Built on many repos combined into one. No game files or NVIDIA files included.</div>
+            <div class="topics"><span class="topic">compatibility-layer</span><span class="topic">directx-12</span><span class="topic">dlss</span><span class="topic">frame-generation</span><span class="topic">nvidia</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 11,368</div>
+                <div class="meta-item lang">🟣 Rust</div>
+                <div class="meta-item forks">🍴 3,345</div>
+                <div class="meta-item license">📄 GPL v3</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月01日</span>
+                <span>🔗 <a href="https://github.com/trustno1-coder/VIctory-NVIDIA" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">2</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/alesha-pro/llm.asm" target="_blank">alesha-pro/llm.asm</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/68546545?v=4' alt=''>
+                        alesha-pro · 创建于 2026年11月25日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.</div>
+            <div class="topics"><span class="topic">assembly</span><span class="topic">avx2</span><span class="topic">bare-metal</span><span class="topic">llm</span><span class="topic">machine-learning</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 4,500</div>
+                <div class="meta-item lang">🟣 Assembly</div>
+                <div class="meta-item forks">🍴 696</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年11月30日</span>
+                <span>🔗 <a href="https://github.com/alesha-pro/llm.asm" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">3</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/nexu-io/opengame" target="_blank">nexu-io/opengame</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/263625318?v=4' alt=''>
+                        nexu-io · 创建于 2026年11月25日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).</div>
+            <div class="topics"><span class="topic">agent-skills</span><span class="topic">ai-agents</span><span class="topic">ai-game-generator</span><span class="topic">claude-code</span><span class="topic">codex</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 4,468</div>
+                <div class="meta-item lang">🟣 TypeScript</div>
+                <div class="meta-item forks">🍴 687</div>
+                <div class="meta-item license">📄 Apache 2.0</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月01日</span>
+                <span>🔗 <a href="https://github.com/nexu-io/opengame" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">4</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/Reukix/Reloc" target="_blank">Reukix/Reloc</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/120629904?v=4' alt=''>
+                        Reukix · 创建于 2026年11月25日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 4,448</div>
+                <div class="meta-item lang">🟣 Swift</div>
+                <div class="meta-item forks">🍴 1,227</div>
+                <div class="meta-item license">📄 AGPL v3</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年11月30日</span>
+                <span>🔗 <a href="https://github.com/Reukix/Reloc" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">5</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank">gary23w/f-ck_data_brokers</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/61893883?v=4' alt=''>
+                        gary23w · 创建于 2026年11月26日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.</div>
+            <div class="topics"><span class="topic">ccpa</span><span class="topic">cli</span><span class="topic">data-brokers</span><span class="topic">data-deletion</span><span class="topic">gdpr</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 3,491</div>
+                <div class="meta-item lang">🟣 Python</div>
+                <div class="meta-item forks">🍴 351</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月01日</span>
+                <span>🔗 <a href="https://github.com/gary23w/f-ck_data_brokers" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">6</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/QuixiAI/nvdriver" target="_blank">QuixiAI/nvdriver</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/155425657?v=4' alt=''>
+                        QuixiAI · 创建于 2026年11月27日
+                    </div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 3,261</div>
+                <div class="meta-item lang">🟣 Rust</div>
+                <div class="meta-item forks">🍴 351</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月01日</span>
+                <span>🔗 <a href="https://github.com/QuixiAI/nvdriver" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">7</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/readmet3xt-lab/foxhound" target="_blank">readmet3xt-lab/foxhound</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/238408149?v=4' alt=''>
+                        readmet3xt-lab · 创建于 2026年11月26日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Xbox Series compatibility-layer fork tuned for NVIDIA RTX: DLSS Super Resolution and Frame Generation, native 1440p on the Series X profile, fewer stalls. Bring your own copy of the title.</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 2,497</div>
+                <div class="meta-item lang">🟣 Rust</div>
+                <div class="meta-item forks">🍴 364</div>
+                <div class="meta-item license">📄 GPL v3</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月01日</span>
+                <span>🔗 <a href="https://github.com/readmet3xt-lab/foxhound" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">8</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/Leaf82770/windows-mica-backdrop-customizer" target="_blank">Leaf82770/windows-mica-backdrop-customizer</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/357434832?v=4' alt=''>
+                        Leaf82770 · 创建于 2026年11月27日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Free Windows 11 desktop app to customize Mica, Acrylic, and system backdrop effects for Win32 applications.</div>
+            <div class="topics"><span class="topic">acrylic</span><span class="topic">backdrop</span><span class="topic">customization</span><span class="topic">desktop</span><span class="topic">desktop-app</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 2,132</div>
+                <div class="meta-item lang">🟣 C#</div>
+                <div class="meta-item forks">🍴 1</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年11月27日</span>
+                <span>🔗 <a href="https://github.com/Leaf82770/windows-mica-backdrop-customizer" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">9</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/quartzdev666/windows-pdf-editor" target="_blank">quartzdev666/windows-pdf-editor</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/357446714?v=4' alt=''>
+                        quartzdev666 · 创建于 2026年11月27日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Free open-source Windows PDF editor to merge, split, rotate, crop, reorder and organize PDF pages with a visual interface.</div>
+            <div class="topics"><span class="topic">desktop-application</span><span class="topic">document-editor</span><span class="topic">document-management</span><span class="topic">gtk</span><span class="topic">gtk3</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 2,112</div>
+                <div class="meta-item lang">🟣 Python</div>
+                <div class="meta-item forks">🍴 1</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年11月27日</span>
+                <span>🔗 <a href="https://github.com/quartzdev666/windows-pdf-editor" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">10</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/hollow-445/windows-keyboard-manager" target="_blank">hollow-445/windows-keyboard-manager</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/358397851?v=4' alt=''>
+                        hollow-445 · 创建于 2026年11月27日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Free open-source keyboard remapping software for Windows with custom layouts, programmable keys, layers and tap-hold actions.</div>
+            <div class="topics"><span class="topic">automation</span><span class="topic">configuration</span><span class="topic">cross-platform</span><span class="topic">customization</span><span class="topic">desktop</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 2,031</div>
+                <div class="meta-item lang">🟣 Haskell</div>
+                <div class="meta-item forks">🍴 1</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年11月27日</span>
+                <span>🔗 <a href="https://github.com/hollow-445/windows-keyboard-manager" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📅 每日自动更新 · 由 GitHub Actions 生成 · 中文翻译由 AI 提供</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">
+                生成时间：2026年12月01日 16:59:00 · 
+                <a href="https://github.com/gushuaialan1/github-daily-trending" target="_blank">GitHub 仓库</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
