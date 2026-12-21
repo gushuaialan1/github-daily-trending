@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 热门项目 - 2026年12月21日</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .date {
+            color: #94a3b8;
+            font-size: 1.15em;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            color: #64748b;
+            margin-top: 15px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        .repo {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.3s ease;
+        }
+        .repo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.12);
+        }
+        .repo-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .rank {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 16px;
+            color: #0f172a;
+            flex-shrink: 0;
+        }
+        .repo-title {
+            flex: 1;
+            min-width: 0;
+        }
+        .repo-name {
+            font-size: 1.35em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .repo-name a {
+            color: #60a5fa;
+            text-decoration: none;
+            transition: color 0.2s;
+            word-break: break-all;
+        }
+        .repo-name a:hover {
+            color: #93c5fd;
+            text-decoration: underline;
+        }
+        .repo-owner {
+            color: #64748b;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .repo-owner img {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+        }
+        .repo-desc {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            font-size: 0.9em;
+            font-style: italic;
+            border-left: 2px solid rgba(148, 163, 184, 0.3);
+            padding-left: 12px;
+        }
+        .repo-desc:empty { display: none; }
+        .repo-desc-label {
+            color: #64748b;
+            font-size: 0.75em;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .repo-summary {
+            color: #e2e8f0;
+            font-size: 1.05em;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .repo-highlights-title {
+            color: #fbbf24;
+            font-size: 0.85em;
+            margin: 12px 0 6px 0;
+            font-weight: 600;
+        }
+        .repo-highlight-item {
+            color: #cbd5e1;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin: 4px 0 4px 16px;
+            position: relative;
+        }
+        .repo-highlight-item::before {
+            content: "•";
+            color: #fbbf24;
+            position: absolute;
+            left: -12px;
+        }
+        .repo-scene {
+            color: #34d399;
+            font-size: 0.85em;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: rgba(52, 211, 153, 0.1);
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .repo-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.85em;
+            margin-top: 16px;
+            margin-bottom: 12px;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+        }
+        .stars { color: #fbbf24; }
+        .lang { color: #a78bfa; }
+        .forks { color: #94a3b8; }
+        .license { color: #34d399; }
+        .topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .topic {
+            padding: 4px 12px;
+            background: rgba(96, 165, 250, 0.15);
+            color: #60a5fa;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+        .repo-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 0.8em;
+            color: #64748b;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav a:hover {
+            background: rgba(255,255,255,0.1);
+            color: #e2e8f0;
+        }
+        .nav a.active {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+        .footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        .ai-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #0f172a;
+            font-size: 0.7em;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .repo { padding: 20px; }
+            .rank { width: 40px; height: 40px; font-size: 1.1em; }
+            .repo-name { font-size: 1.15em; }
+            .repo-meta { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 GitHub 热门项目</h1>
+            <div class="date">2026年12月21日 · 今日新星 Top 10</div>
+            <div class="subtitle">
+                自动追踪 GitHub 上最近一周最受欢迎的开源项目<br>
+                发现前沿技术、创新工具和优秀的代码实践
+            </div>
+        </header>
+        
+        <div class="nav">
+            <a href="index.html" class="active">📊 今日榜单</a>
+            <a href="history.html">📚 历史归档</a>
+            <a href="https://github.com/gushuaialan1/github-daily-trending" target="_blank">⚙️ 仓库设置</a>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">1</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/walidboulanouar/freefall" target="_blank">walidboulanouar/freefall</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/72222865?v=4' alt=''>
+                        walidboulanouar · 创建于 2026年12月15日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.</div>
+            <div class="topics"><span class="topic">ai-agent</span><span class="topic">claude</span><span class="topic">computer-use</span><span class="topic">desktop-agent</span><span class="topic">gemini</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 36,865</div>
+                <div class="meta-item lang">🟣 Python</div>
+                <div class="meta-item forks">🍴 6,242</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月21日</span>
+                <span>🔗 <a href="https://github.com/walidboulanouar/freefall" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">2</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/anthropics/rattle" target="_blank">anthropics/rattle</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/76263028?v=4' alt=''>
+                        anthropics · 创建于 2026年12月17日
+                    </div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 26,935</div>
+                <div class="meta-item lang">🟣 Rust</div>
+                <div class="meta-item forks">🍴 2,079</div>
+                <div class="meta-item license">📄 Apache 2.0</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月17日</span>
+                <span>🔗 <a href="https://github.com/anthropics/rattle" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">3</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/the-shop/mitnc" target="_blank">the-shop/mitnc</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/15170113?v=4' alt=''>
+                        the-shop · 创建于 2026年12月19日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 15,397</div>
+                <div class="meta-item lang">🟣 未标注</div>
+                <div class="meta-item forks">🍴 412</div>
+                <div class="meta-item license">📄 Other</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月19日</span>
+                <span>🔗 <a href="https://github.com/the-shop/mitnc" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">4</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/jonathanmuller/NoModem" target="_blank">jonathanmuller/NoModem</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/2054002?v=4' alt=''>
+                        jonathanmuller · 创建于 2026年12月17日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 8,125</div>
+                <div class="meta-item lang">🟣 C</div>
+                <div class="meta-item forks">🍴 1,001</div>
+                <div class="meta-item license">📄 AGPL v3</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月20日</span>
+                <span>🔗 <a href="https://github.com/jonathanmuller/NoModem" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">5</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/azakhary/humanoit" target="_blank">azakhary/humanoit</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/2115888?v=4' alt=''>
+                        azakhary · 创建于 2026年12月15日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 5,656</div>
+                <div class="meta-item lang">🟣 JavaScript</div>
+                <div class="meta-item forks">🍴 847</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月21日</span>
+                <span>🔗 <a href="https://github.com/azakhary/humanoit" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">6</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/lymvista/DeskDive" target="_blank">lymvista/DeskDive</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/198450792?v=4' alt=''>
+                        lymvista · 创建于 2026年12月15日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.</div>
+            <div class="topics"><span class="topic">codex</span><span class="topic">computer-use</span><span class="topic">computer-use-agent</span><span class="topic">deepseek</span><span class="topic">desktop-agent</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 4,638</div>
+                <div class="meta-item lang">🟣 Rust</div>
+                <div class="meta-item forks">🍴 505</div>
+                <div class="meta-item license">📄 Apache 2.0</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月21日</span>
+                <span>🔗 <a href="https://github.com/lymvista/DeskDive" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">7</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/Bndrwe/bob" target="_blank">Bndrwe/bob</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/208378793?v=4' alt=''>
+                        Bndrwe · 创建于 2026年12月18日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">3D modeling, lighting and path tracing for AI agents. One 1.15 MB file, no dependencies.</div>
+            <div class="topics"><span class="topic">3d</span><span class="topic">agents</span><span class="topic">ai-agents</span><span class="topic">cad</span><span class="topic">llm-tools</span></div>
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 2,532</div>
+                <div class="meta-item lang">🟣 Python</div>
+                <div class="meta-item forks">🍴 219</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月21日</span>
+                <span>🔗 <a href="https://github.com/Bndrwe/bob" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">8</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/SirilLM/siri-llm" target="_blank">SirilLM/siri-llm</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/369719020?v=4' alt=''>
+                        SirilLM · 创建于 2026年12月16日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 2,423</div>
+                <div class="meta-item lang">🟣 JavaScript</div>
+                <div class="meta-item forks">🍴 290</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月20日</span>
+                <span>🔗 <a href="https://github.com/SirilLM/siri-llm" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">9</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/emberian/swarmholler" target="_blank">emberian/swarmholler</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/704250?v=4' alt=''>
+                        emberian · 创建于 2026年12月16日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Search Anna’s Archive and other book and paper catalogs offline. Retrieve individual files via BitTorrent or find open-access PDFs by DOI.</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 2,109</div>
+                <div class="meta-item lang">🟣 Python</div>
+                <div class="meta-item forks">🍴 230</div>
+                
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月17日</span>
+                <span>🔗 <a href="https://github.com/emberian/swarmholler" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="repo">
+            <div class="repo-header">
+                <div class="rank">10</div>
+                <div class="repo-title">
+                    <div class="repo-name"><a href="https://github.com/khanhduytran0/3uFPSync" target="_blank">khanhduytran0/3uFPSync</a></div>
+                    <div class="repo-owner">
+                        <img src='https://avatars.githubusercontent.com/u/40482367?v=4' alt=''>
+                        khanhduytran0 · 创建于 2026年12月19日
+                    </div>
+                </div>
+            </div>
+            
+            <div class="repo-desc">Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps</div>
+            
+            <div class="repo-meta">
+                <div class="meta-item stars">⭐ 1,770</div>
+                <div class="meta-item lang">🟣 Python</div>
+                <div class="meta-item forks">🍴 307</div>
+                <div class="meta-item license">📄 MIT 协议</div>
+            </div>
+            <div class="repo-footer">
+                <span>📝 最后更新于 2026年12月19日</span>
+                <span>🔗 <a href="https://github.com/khanhduytran0/3uFPSync" target="_blank">查看仓库 →</a></span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📅 每日自动更新 · 由 GitHub Actions 生成 · 中文翻译由 AI 提供</p>
+            <p style="margin-top: 10px; font-size: 0.85em;">
+                生成时间：2026年12月21日 06:50:10 · 
+                <a href="https://github.com/gushuaialan1/github-daily-trending" target="_blank">GitHub 仓库</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
